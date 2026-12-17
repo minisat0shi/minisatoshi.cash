@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Theme-Based Image Swap
   function swapImage() {
     const theme = document.documentElement.getAttribute('data-bs-theme');
-    const imageIds = ['bchbull', 'tapswap', 'XOCash', 'XOStack', 'oraclesCash'];
+    const imageIds = ['tapswap', 'XOCash', 'XOStack', 'oraclesCash'];
 
     imageIds.forEach(id => {
       const img = document.getElementById(id);
