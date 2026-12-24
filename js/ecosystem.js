@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const copyButton = document.querySelector('.input-group .btn-outline-secondary');
 
   let msnry; // Masonry instance
+  let layoutQueued = false;
 
   // Utility Functions
   function isInHeaders(headers, filter) {
@@ -27,6 +28,24 @@ document.addEventListener('DOMContentLoaded', function () {
       cardContainer.offsetHeight; // Force repaint
       msnry.layout();
     }
+  }
+
+  function queueLayout() {
+    if (layoutQueued) return;
+    layoutQueued = true;
+    requestAnimationFrame(function () {
+      layoutQueued = false;
+      updateLayout();
+    });
+  }
+
+  // Lazy images can change card height after Masonry's first pass.
+  function watchCardImages() {
+    cardContainer.querySelectorAll('img').forEach(function (img) {
+      if (img.complete && img.naturalWidth > 0) return;
+      img.addEventListener('load', queueLayout);
+      img.addEventListener('error', queueLayout);
+    });
   }
 
   // Card Filtering
@@ -120,7 +139,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (img) {
         const srcAttribute = theme === 'dark' ? 'data-src-dark' : 'data-src-light';
         const src = img.getAttribute(srcAttribute);
-        if (src) {
+        if (src && img.getAttribute('src') !== src) {
           img.src = src;
         }
       }
@@ -129,6 +148,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Initial call
   swapImage();
+  watchCardImages();
 
   // Observer for theme changes
   const observer = new MutationObserver(swapImage);

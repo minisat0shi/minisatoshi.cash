@@ -969,16 +969,19 @@ ul.upgrade-bullets > li::before {
 
 /* Ecosystem Page ------------------------------------------- */
 .card-img-standard {
+    width: auto;
     height:6rem;
     min-height: 1px; /* This fixes odd Safari issue where "0x0 pixels (natural: 500 x 500 pixels)" causes the image to show up as 0x0" */
     object-fit: contain;
 }
 .card-img-medium {
+    width: auto;
     height:4.5rem;
     min-height: 1px; /* This fixes odd Safari issue where "0x0 pixels (natural: 500 x 500 pixels)" causes the image to show up as 0x0" */
     object-fit: contain;
 }
 .card-img-small {
+    width: auto;
     height:3rem;
     min-height: 1px; /* This fixes odd Safari issue where "0x0 pixels (natural: 500 x 500 pixels)" causes the image to show up as 0x0" */
     object-fit: contain;
